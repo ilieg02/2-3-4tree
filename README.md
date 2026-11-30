@@ -42,7 +42,7 @@ The main implementation is in `tree234.hs`.
 Open GHCi from the project directory:
 
 ```bash
-ghci tree_234.hs
+ghci tree234.hs
 ```
 
 You can then create, display and search a tree. For example:
