@@ -37,12 +37,12 @@ When a child splits, the value that needs to move up and the two resulting trees
 
 ## Running the program
 
-The main implementation is in `tree_2_3_4.hs`.
+The main implementation is in `tree234.hs`.
 
 Open GHCi from the project directory:
 
 ```bash
-ghci tree_2_3_4.hs
+ghci tree_234.hs
 ```
 
 You can then create, display and search a tree. For example:
@@ -110,7 +110,7 @@ During development, I also tried ascending, descending, mixed, duplicate, positi
 
 ## Files
 
-- `tree_2_3_4.hs` – main 2-3-4 tree implementation
+- `tree_234.hs` – main 2-3-4 tree implementation
 - `README.md` – project description and instructions
 
 ## Requirements
