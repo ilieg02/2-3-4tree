@@ -4,7 +4,7 @@
 
 This project contains a 2-3-4 tree implementation written in Haskell. A 2-3-4 tree is a self-balancing search tree where each node can hold one, two or three values. The values in each node are kept in order, and the child trees are arranged according to those values.
 
-The implementation was developed from the ideas used in the `BinTree` data structure and the earlier Haskell lab exercises. It includes insertion, searching and a text-based display of the tree.
+The implementation builds on ideas from the `BinTree` data structure and the earlier Haskell lab exercises. It includes insertion, searching and a text-based display of the tree.
 
 ## Node structure
 
@@ -17,9 +17,9 @@ The `Tree` data type has four possible cases:
 | `ThreeTree` | 2 | 3 |
 | `FourTree` | 3 | 4 |
 
-For each node, the values and child trees follow the search-tree ordering rules. For example, in a `ThreeTree`, values in the left child are less than or equal to the first value, values in the middle child are between the two values, and values in the right child are greater than the second value.
+For each node, the values and child trees follow the search-tree ordering rules. For example, in a `ThreeTree`, values in the left child are less than or equal to the first value, values in the middle child are greater than the first value and less than or equal to the second value, and values in the right child are greater than the second value.
 
-## Functions
+## Main functions
 
 ### Insertion
 
@@ -58,15 +58,61 @@ The search examples should return `True` for `30` and `False` for `99`.
 
 ## Testing
 
-The separate test file is `Tree234test.hs`. Run the tests from the project directory with:
+The automated tests are in the separate file `Tree234test.hs`. Run this command from your normal terminal, in the folder containing the files:
 
 ```bash
 runghc Tree234test.hs
 ```
 
-The tests cover empty trees, insertion, duplicate values, ascending and descending insertion orders, positive and negative values, searching, node splitting, larger inputs and the display helpers. The test run completed with 19 passing tests during development.
+Do not type `runghc Tree234test.hs` at the `ghci>` prompt. If you are already in GHCi, leave it first by entering `:q`, then run the command in the terminal.
 
-Manual display checks were also carried out for empty trees, 2-nodes, 3-nodes, 4-nodes and larger trees. In particular, inserting values in ascending and descending order was used to check how the tree grows and splits.
+The test file contains 19 checks covering:
+
+1. An empty tree and searching in an empty tree
+2. Inserting the first value
+3. Ignoring duplicate values
+4. Inserting values in ascending order
+5. Inserting values in descending order
+6. Inserting mixed values and duplicates
+7. Inserting positive and negative values
+8. Splitting the root after inserting four values
+9. Keeping a large tree balanced
+10. Keeping all values in a large tree
+11. Finding all inserted values
+12. Returning `False` for values that are not in the tree
+13. Producing display output
+14. Keeping display lines the same width
+15. Creating spaces with `spaces`
+16. Centre-aligning text with `centre`
+17. Joining lines with `sideBySide`
+18. Placing a node above its children with `above`
+19. Checking the tree structure and ordering after each insertion
+
+During development, the test file ran successfully and printed 19 `PASS` results, followed by `finished running all tests`.
+
+### Manually checking node splitting
+
+The following example can be run in GHCi after loading the main file. It inserts values in order so that splits happen at more than one level:
+
+```haskell
+let cascade = foldl (flip insert) (Empty :: Tree Int) [10,20,30,40,50,60,70,80,90,100]
+display cascade
+all (\x -> search cascade x) [10,20,30,40,50,60,70,80,90,100]
+search cascade 55
+```
+
+The displayed tree should have `40` as its root, with `20` on the left and `60 80` on the right. The search for all inserted values should return `True`, and searching for `55` should return `False`.
+
+Individual node types can also be displayed directly:
+
+```haskell
+display (Empty :: Tree Int)
+display (TwoTree 10 Empty Empty)
+display (ThreeTree 10 20 Empty Empty Empty)
+display (FourTree 10 20 30 Empty Empty Empty Empty)
+```
+
+These examples check the display of an empty tree, a 2-node, a 3-node and a 4-node.
 
 ## Files
 
