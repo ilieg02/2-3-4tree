@@ -4,7 +4,7 @@
 
 This project contains a 2-3-4 tree implementation written in Haskell. A 2-3-4 tree is a self-balancing search tree where each node can hold one, two or three values. The values in each node are kept in order, and the child trees are arranged according to those values.
 
-The implementation builds on ideas from the `BinTree` data structure and the earlier Haskell lab exercises. It includes insertion, searching and a text-based display of the tree.
+The implementation builds on ideas from the `BinTree` data structure and the earlier Haskell lab sessions. It includes insertion, searching and a text-based display of the tree.
 
 ## Node structure
 
@@ -58,52 +58,44 @@ The search examples should return `True` for `30` and `False` for `99`.
 
 ## Testing
 
-The automated tests are in the separate file `Tree234test.hs`. Run this command from your normal terminal, in the folder containing the files:
+The functions can be tested directly in GHCi using the main Haskell file. No separate test file is needed for these checks.
 
-```bash
-runghc Tree234test.hs
+### Checking insertion and root splitting
+
+Insert four values in order:
+
+```haskell
+let tree = foldl (flip insert) (Empty :: Tree Int) [10,20,30,40]
+display tree
 ```
 
-Do not type `runghc Tree234test.hs` at the `ghci>` prompt. If you are already in GHCi, leave it first by entering `:q`, then run the command in the terminal.
+The root should split, producing a tree with `20` at the top, `10` in the left child and `30 40` in the right child.
 
-The test file contains 19 checks covering:
+### Checking splits at more than one level
 
-1. An empty tree and searching in an empty tree
-2. Inserting the first value
-3. Ignoring duplicate values
-4. Inserting values in ascending order
-5. Inserting values in descending order
-6. Inserting mixed values and duplicates
-7. Inserting positive and negative values
-8. Splitting the root after inserting four values
-9. Keeping a large tree balanced
-10. Keeping all values in a large tree
-11. Finding all inserted values
-12. Returning `False` for values that are not in the tree
-13. Producing display output
-14. Keeping display lines the same width
-15. Creating spaces with `spaces`
-16. Centre-aligning text with `centre`
-17. Joining lines with `sideBySide`
-18. Placing a node above its children with `above`
-19. Checking the tree structure and ordering after each insertion
-
-During development, the test file ran successfully and printed 19 `PASS` results, followed by `finished running all tests`.
-
-### Manually checking node splitting
-
-The following example can be run in GHCi after loading the main file. It inserts values in order so that splits happen at more than one level:
+Insert a larger set of values:
 
 ```haskell
 let cascade = foldl (flip insert) (Empty :: Tree Int) [10,20,30,40,50,60,70,80,90,100]
 display cascade
+```
+
+This checks that splits can be passed up through the tree and that a new root is created when needed. The resulting root should contain `40`, with `20` in the left subtree and `60 80` in the right subtree.
+
+### Checking search results
+
+Using `cascade` from the previous example:
+
+```haskell
 all (\x -> search cascade x) [10,20,30,40,50,60,70,80,90,100]
 search cascade 55
 ```
 
-The displayed tree should have `40` as its root, with `20` on the left and `60 80` on the right. The search for all inserted values should return `True`, and searching for `55` should return `False`.
+The first command should return `True` because all the inserted values can be found. The second should return `False` because `55` was not inserted.
 
-Individual node types can also be displayed directly:
+### Checking the display of each node type
+
+These commands display an empty tree and each of the three node types:
 
 ```haskell
 display (Empty :: Tree Int)
@@ -112,16 +104,16 @@ display (ThreeTree 10 20 Empty Empty Empty)
 display (FourTree 10 20 30 Empty Empty Empty Empty)
 ```
 
-These examples check the display of an empty tree, a 2-node, a 3-node and a 4-node.
+The output should show the values inside each node in the expected format. Larger trees can also be displayed using `display` to check the spacing and layout.
+
+During development, I also tried ascending, descending, mixed, duplicate, positive and negative values, as well as a larger set of 1,000 values. I checked that inserted values could be found, missing values returned `False`, and the displayed tree remained ordered and balanced.
 
 ## Files
 
 - `tree_2_3_4.hs` – main 2-3-4 tree implementation
-- `Tree234test.hs` – test code used to check the implementation
 - `README.md` – project description and instructions
 
 ## Requirements
 
 - GHC (Glasgow Haskell Compiler)
-- `runghc` for running the test file
-- GHCi for trying the functions interactively
+- GHCi for running the program and trying the functions interactively
